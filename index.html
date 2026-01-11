@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Writing A2: Explaining a Problem</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Font Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif']
+                    },
+                    colors: {
+                        'brand-blue': '#2563eb',
+                        'brand-light': '#eff6ff',
+                        'email-bg': '#ffffff',
+                        'email-border': '#e5e7eb'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .email-client {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen text-gray-800">
+
+    <div id="app" class="w-full h-full">
+        <!-- Application Content Will Be Rendered Here -->
+    </div>
+
+    <script>
+        // --- Visual Components ---
+
+        // Visual: The Email Reading Text
+        const VisualEmail = `
+            <div class="email-client bg-white w-full max-w-2xl mx-auto my-6 font-sans">
+                <!-- Email Header -->
+                <div class="bg-gray-50 border-b border-gray-200 p-4">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="text-xs text-gray-400 font-mono">Message</div>
+                    </div>
+                    
+                    <div class="space-y-2 text-sm">
+                        <div class="flex">
+                            <span class="text-gray-500 w-20">From:</span>
+                            <span class="font-medium text-gray-900">Jameela Lee &lt;jameela.l@student.uni.edu&gt;</span>
+                        </div>
+                        <div class="flex">
+                            <span class="text-gray-500 w-20">To:</span>
+                            <span class="font-medium text-gray-900">Professor Kim Hart &lt;k.hart@uni.edu&gt;</span>
+                        </div>
+                        <div class="flex">
+                            <span class="text-gray-500 w-20">Subject:</span>
+                            <span class="font-bold text-gray-900">Absence from class for two weeks</span>
+                        </div>
+                        <div class="flex items-center mt-2 p-2 bg-blue-50 rounded border border-blue-100 w-max">
+                            <i data-lucide="paperclip" class="w-4 h-4 text-blue-500 mr-2"></i>
+                            <span class="text-blue-700 text-xs font-medium">doctor's_certificate.pdf (1.2 MB)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Body -->
+                <div class="p-8 text-gray-700 leading-relaxed text-base">
+                    <p class="mb-4">Dear Professor Hart,</p>
+
+                    <p class="mb-4">
+                        I'm writing to let you know that I can't attend class for two weeks as I've had an accident and hurt my back. I'm afraid I also need to ask for an extension for next week's essay.
+                    </p>
+
+                    <p class="mb-4">
+                        I have medicine for the pain but I can't get up or walk around much, and the doctor said I should stay in bed and rest as much as possible. This makes reading and studying very difficult for me at the moment. I've attached a copy of the doctor's certificate and I hope to be back in class from 12 May.
+                    </p>
+
+                    <p class="mb-4">
+                        Until then, my friend is going to record the lectures so I can listen to them at home. I will try to catch up with all the reading too. However, I don't think I can submit the essay next week. Is it possible to have an extension?
+                    </p>
+
+                    <p class="mb-4">Thank you for your understanding.</p>
+
+                    <p>
+                        Regards,<br>
+                        Jameela<br>
+                        <span class="text-gray-400 text-sm">(ENG101 class)</span>
+                    </p>
+                </div>
+            </div>
+        `;
+
+        // Visual: Word Bank for Task 3
+        const VisualWordBank = `
+            <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-lg my-4 text-center">
+                <h4 class="text-indigo-800 font-bold mb-2 text-sm uppercase tracking-wide">Word Bank</h4>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-full text-indigo-700 shadow-sm">Dear</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-full text-indigo-700 shadow-sm">back</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-full text-indigo-700 shadow-sm">writing</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-full text-indigo-700 shadow-sm">could</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-full text-indigo-700 shadow-sm">attached</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-full text-indigo-700 shadow-sm">can't</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-full text-indigo-700 shadow-sm">understanding</span>
+                    <span class="px-3 py-1 bg-white border border-indigo-200 rounded-full text-indigo-700 shadow-sm">know</span>
+                </div>
+            </div>
+        `;
+
+        // --- Questions Data ---
+
+        const questions = [
+            // Section 1: Preparation (Vocabulary)
+            { id: 1, type: 'mcq', section: 'Vocabulary', question: 'What is the definition of "an extension"?', options: ['a university class', 'extra time', 'to go to class', 'a long piece of writing'], correctAnswer: 'extra time', timeLimit: 45 },
+            { id: 2, type: 'mcq', section: 'Vocabulary', question: 'What is the definition of "to submit"?', options: ['to include a file', 'to send a document for somebody', 'to check', 'to stay in bed'], correctAnswer: 'to send a document for somebody', timeLimit: 45 },
+            { id: 3, type: 'mcq', section: 'Vocabulary', question: 'What is the definition of "an essay"?', options: ['a long piece of writing for school', 'a doctor\'s note', 'a university class', 'medicine for pain'], correctAnswer: 'a long piece of writing for school', timeLimit: 45 },
+            { id: 4, type: 'mcq', section: 'Vocabulary', question: 'What is the definition of "to attach"?', options: ['to hurt your back', 'to include a file/document in an email', 'to record a lecture', 'to ask for help'], correctAnswer: 'to include a file/document in an email', timeLimit: 45 },
+            { id: 5, type: 'mcq', section: 'Vocabulary', question: 'What is the definition of "a lecture"?', options: ['extra time', 'a university class', 'a doctor\'s certificate', 'homework'], correctAnswer: 'a university class', timeLimit: 45 },
+            { id: 6, type: 'mcq', section: 'Vocabulary', question: 'What is the definition of "to attend class"?', options: ['to go to class / be present', 'to write an email', 'to miss class', 'to study at home'], correctAnswer: 'to go to class / be present', timeLimit: 45 },
+
+            // Section 2: Comprehension (True/False)
+            { id: 7, type: 'mcq', section: 'Comprehension', context: VisualEmail, question: 'Jameela can\'t come to class for two months.', options: ['True', 'False'], correctAnswer: 'False', timeLimit: 60 },
+            { id: 8, type: 'mcq', section: 'Comprehension', context: VisualEmail, question: 'The problem is with her back.', options: ['True', 'False'], correctAnswer: 'True', timeLimit: 60 },
+            { id: 9, type: 'mcq', section: 'Comprehension', context: VisualEmail, question: 'She needs to move as much as possible.', options: ['True', 'False'], correctAnswer: 'False', timeLimit: 60 },
+            { id: 10, type: 'mcq', section: 'Comprehension', context: VisualEmail, question: 'The doctor gave her a piece of paper to say she can\'t go to classes.', options: ['True', 'False'], correctAnswer: 'True', timeLimit: 60 },
+            { id: 11, type: 'mcq', section: 'Comprehension', context: VisualEmail, question: 'Jameela is going to listen to lectures on the internet.', options: ['True', 'False'], correctAnswer: 'False', timeLimit: 60 },
+            { id: 12, type: 'mcq', section: 'Comprehension', context: VisualEmail, question: 'She needs more time to write her essay.', options: ['True', 'False'], correctAnswer: 'True', timeLimit: 60 },
+
+            // Section 3: Structure (Matching)
+            { id: 13, type: 'mcq', section: 'Email Structure', context: VisualEmail, question: 'What is the function of "Dear Professor Hart"?', options: ['Closing phrase', 'Greeting', 'Sign off', 'Reason for writing'], correctAnswer: 'Greeting', timeLimit: 60 },
+            { id: 14, type: 'mcq', section: 'Email Structure', context: VisualEmail, question: 'What is the function of "I\'m writing to let you know..."?', options: ['The solution', 'Greeting', 'Reason for writing / The problem', 'Closing phrase'], correctAnswer: 'Reason for writing / The problem', timeLimit: 60 },
+            { id: 15, type: 'mcq', section: 'Email Structure', context: VisualEmail, question: 'What is the function of "I have medicine..."?', options: ['Greeting', 'Sign off', 'Supporting facts and details', 'Closing phrase'], correctAnswer: 'Supporting facts and details', timeLimit: 60 },
+            { id: 16, type: 'mcq', section: 'Email Structure', context: VisualEmail, question: 'What is the function of "Until then..." (asking for extension)?', options: ['Greeting', 'The solution / asking for help', 'Sign off', 'Reason for writing'], correctAnswer: 'The solution / asking for help', timeLimit: 60 },
+            { id: 17, type: 'mcq', section: 'Email Structure', context: VisualEmail, question: 'What is the function of "Thank you for..."?', options: ['Closing phrase', 'Greeting', 'Supporting facts', 'Reason for writing'], correctAnswer: 'Closing phrase', timeLimit: 60 },
+            { id: 18, type: 'mcq', section: 'Email Structure', context: VisualEmail, question: 'What is the function of "Regards, Jameela"?', options: ['Sign off', 'Greeting', 'The solution', 'Supporting facts'], correctAnswer: 'Sign off', timeLimit: 60 },
+
+            // Section 4: Writing (Gap Fill)
+            { id: 19, type: 'text', section: 'Complete the Email', context: VisualWordBank, question: '(1) _____ Professor Mullany,', correctAnswer: 'Dear', timeLimit: 60 },
+            { id: 20, type: 'text', section: 'Complete the Email', context: VisualWordBank, question: 'I\'m (2) _____ to let you (3) _____', correctAnswer: 'writing', timeLimit: 60 }, // This handles 'writing'
+            { id: 21, type: 'text', section: 'Complete the Email', context: VisualWordBank, question: '...to let you (3) _____ that I (4) _____ come to your next class.', correctAnswer: 'know', timeLimit: 60 },
+            { id: 22, type: 'text', section: 'Complete the Email', context: VisualWordBank, question: '...that I (4) _____ come to your next class.', correctAnswer: 'can\'t', timeLimit: 60 },
+            { id: 23, type: 'text', section: 'Complete the Email', context: VisualWordBank, question: 'I\'ve (5) _____ a copy of the letter from the hospital.', correctAnswer: 'attached', timeLimit: 60 },
+            { id: 24, type: 'text', section: 'Complete the Email', context: VisualWordBank, question: 'Hopefully I will be able to come (6) _____ to class on Friday.', correctAnswer: 'back', timeLimit: 60 },
+            { id: 25, type: 'text', section: 'Complete the Email', context: VisualWordBank, question: 'Please (7) _____ you keep a copy of any handouts?', correctAnswer: 'could', timeLimit: 60 },
+            { id: 26, type: 'text', section: 'Complete the Email', context: VisualWordBank, question: 'Thank you for your (8) _____ .', correctAnswer: 'understanding', timeLimit: 60 }
+        ];
+
+        // --- State Management ---
+
+        const state = {
+            step: 'login', // login, intro, exam, result
+            student: { name: '', number: '' },
+            currentQIndex: 0,
+            answers: {},
+            globalTime: 30 * 60, // 30 minutes
+            questionTime: 0,
+            intervals: { global: null, question: null }
+        };
+
+        const appDiv = document.getElementById('app');
+
+        // --- Core Functions ---
+
+        function updateState(updates) {
+            Object.assign(state, updates);
+            render();
+        }
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60);
+            const s = secs % 60;
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function startIntervals() {
+            clearInterval(state.intervals.global);
+            clearInterval(state.intervals.question);
+
+            state.intervals.global = setInterval(() => {
+                if (state.globalTime <= 1) finishExam();
+                else {
+                    state.globalTime--;
+                    updateTimerUI();
+                }
+            }, 1000);
+
+            startQuestionTimer();
+        }
+
+        function startQuestionTimer() {
+            clearInterval(state.intervals.question);
+            state.questionTime = questions[state.currentQIndex].timeLimit;
+            updateTimerUI();
+            
+            state.intervals.question = setInterval(() => {
+                if (state.questionTime <= 1) {
+                    submitAnswer(''); // Auto-submit empty if time runs out
+                } else {
+                    state.questionTime--;
+                    updateTimerUI();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const globalEl = document.getElementById('global-timer');
+            const questionEl = document.getElementById('question-timer');
+            if (globalEl) globalEl.textContent = formatTime(state.globalTime) + ' Total';
+            if (questionEl) questionEl.textContent = state.questionTime + 's Question';
+        }
+
+        function submitAnswer(answer) {
+            state.answers[questions[state.currentQIndex].id] = answer;
+            if (state.currentQIndex < questions.length - 1) {
+                state.currentQIndex++;
+                startQuestionTimer();
+                renderExam();
+            } else {
+                finishExam();
+            }
+        }
+
+        function finishExam() {
+            clearInterval(state.intervals.global);
+            clearInterval(state.intervals.question);
+            updateState({ step: 'result' });
+        }
+
+        function calculateResult() {
+            let score = 0;
+            let vocabScore = 0;
+            let compScore = 0;
+            let writingScore = 0;
+
+            questions.forEach(q => {
+                const userAns = (state.answers[q.id] || '').toLowerCase().trim();
+                const correctAns = q.correctAnswer.toLowerCase().trim();
+                const isCorrect = userAns === correctAns;
+
+                if (isCorrect) {
+                    score++;
+                    if (q.section === 'Vocabulary') vocabScore++;
+                    else if (q.section === 'Comprehension') compScore++;
+                    else writingScore++;
+                }
+            });
+
+            return {
+                score,
+                total: questions.length,
+                percentage: Math.round((score / questions.length) * 100),
+                breakdown: { vocab: vocabScore, comp: compScore, writing: writingScore }
+            };
+        }
+
+        function generateWordDoc(result) {
+            const date = new Date().toLocaleDateString();
+            const content = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><title>Grading Report</title></head>
+                <body style="font-family: 'Inter', sans-serif;">
+                    <h1 style="color: #2563eb;">Writing Skills Assessment Report</h1>
+                    <p><strong>Topic:</strong> An Email Explaining a Problem (A2 Level)</p>
+                    <hr/>
+                    <p><strong>Student:</strong> ${state.student.name} (${state.student.number})</p>
+                    <p><strong>Date:</strong> ${date}</p>
+                    <br/>
+                    <h2>Results Summary</h2>
+                    <table border="1" cellpadding="10" style="border-collapse: collapse; width: 100%;">
+                        <tr style="background-color: #eff6ff;">
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr><td>Total Score</td><td>${result.score} / ${result.total}</td></tr>
+                        <tr><td>Percentage</td><td>${result.percentage}%</td></tr>
+                        <tr><td>Status</td><td>${result.percentage >= 60 ? 'PASS' : 'NEEDS PRACTICE'}</td></tr>
+                    </table>
+                </body>
+                </html>
+            `;
+            const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${state.student.name}_Writing_Report.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- Render Views ---
+
+        function renderLogin() {
+            appDiv.innerHTML = `
+                <div class="min-h-screen flex items-center justify-center p-4 fade-in">
+                    <div class="bg-white p-8 rounded-xl shadow-xl w-full max-w-md border-t-8 border-blue-600">
+                        <div class="flex justify-center mb-6">
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i data-lucide="mail" class="w-8 h-8 text-blue-600"></i>
+                            </div>
+                        </div>
+                        <h1 class="text-2xl font-bold text-center text-gray-800 mb-2">English Writing Assessment</h1>
+                        <p class="text-center text-gray-500 mb-8">Unit: Explaining a Problem (A2)</p>
+                        <form id="loginForm" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Student Name</label>
+                                <input type="text" id="nameInput" required class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Full Name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Student Number</label>
+                                <input type="text" id="numInput" required class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="ID Number">
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded font-bold hover:bg-blue-700 transition">Start Exam</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('loginForm').onsubmit = (e) => {
+                e.preventDefault();
+                const name = document.getElementById('nameInput').value;
+                const num = document.getElementById('numInput').value;
+                if(name && num) updateState({ student: { name, number: num }, step: 'intro' });
+            };
+            lucide.createIcons();
+        }
+
+        function renderIntro() {
+            appDiv.innerHTML = `
+                <div class="min-h-screen flex flex-col items-center justify-center p-6 fade-in bg-blue-50">
+                    <div class="max-w-2xl w-full bg-white rounded-xl shadow-lg p-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">Reading Material</h2>
+                        <p class="text-gray-600 mb-4">Read the email below carefully. You will need to answer questions about it.</p>
+                        
+                        ${VisualEmail}
+
+                        <button onclick="updateState({step: 'exam'}); startIntervals();" class="w-full mt-6 bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 shadow-lg flex items-center justify-center">
+                            Start Questions <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function renderExam() {
+            const q = questions[state.currentQIndex];
+            const progress = ((state.currentQIndex + 1) / questions.length) * 100;
+
+            let inputHtml = '';
+            if (q.type === 'mcq') {
+                inputHtml = `<div class="grid grid-cols-1 gap-3">
+                    ${q.options.map(opt => `
+                        <button onclick="submitAnswer('${opt.replace(/'/g, "\\'")}')" class="text-left p-4 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition-all flex items-center group bg-white">
+                            <div class="w-6 h-6 rounded-full border border-gray-300 mr-3 flex items-center justify-center group-hover:border-blue-500 group-hover:bg-blue-500">
+                                <div class="w-2 h-2 rounded-full bg-white opacity-0 group-hover:opacity-100"></div>
+                            </div>
+                            <span class="text-gray-700 group-hover:text-blue-700">${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>`;
+            } else {
+                inputHtml = `
+                    <div class="space-y-4">
+                        <input type="text" id="textInput" class="w-full p-4 text-lg border-2 border-gray-300 rounded-lg focus:border-blue-500 outline-none" placeholder="Type word from Word Bank..." onkeydown="if(event.key==='Enter') submitAnswer(this.value)">
+                        <button onclick="submitAnswer(document.getElementById('textInput').value)" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 flex items-center">
+                            Submit Answer <i data-lucide="check" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+            }
+
+            appDiv.innerHTML = `
+                <div class="min-h-screen flex flex-col bg-gray-50 fade-in">
+                    <!-- Top Bar -->
+                    <div class="bg-white shadow-sm p-4 sticky top-0 z-50 border-b border-gray-200">
+                        <div class="max-w-5xl mx-auto flex justify-between items-center">
+                            <div>
+                                <h2 class="font-bold text-gray-800">Question ${state.currentQIndex + 1} of ${questions.length}</h2>
+                                <p class="text-xs text-blue-600 font-bold uppercase tracking-wider">${q.section}</p>
+                            </div>
+                            <div class="flex space-x-4">
+                                <div class="flex items-center text-gray-600 bg-gray-100 px-3 py-1 rounded-full text-sm font-mono" id="global-timer">
+                                    ${formatTime(state.globalTime)} Total
+                                </div>
+                                <div class="flex items-center text-blue-600 bg-blue-50 px-3 py-1 rounded-full text-sm font-mono font-bold" id="question-timer">
+                                    ${state.questionTime}s Question
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 h-1.5 mt-4 rounded-full overflow-hidden">
+                            <div class="bg-blue-600 h-full transition-all duration-300" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="flex-1 max-w-5xl mx-auto w-full p-6 flex flex-col md:flex-row gap-6">
+                        <!-- Reading Context (Desktop: Left, Mobile: Top) -->
+                        ${q.context ? `
+                        <div class="md:w-1/2 overflow-y-auto max-h-[80vh] custom-scroll">
+                            ${q.context}
+                        </div>` : ''}
+
+                        <!-- Question Area -->
+                        <div class="${q.context ? 'md:w-1/2' : 'w-full max-w-2xl mx-auto'} flex flex-col justify-center">
+                            <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+                                <h3 class="text-xl font-bold text-gray-900 mb-6 leading-relaxed">${q.question}</h3>
+                                ${inputHtml}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            if(q.type === 'text') setTimeout(() => document.getElementById('textInput')?.focus(), 100);
+        }
+
+        function renderResult() {
+            const res = calculateResult();
+            appDiv.innerHTML = `
+                <div class="min-h-screen flex items-center justify-center p-6 fade-in bg-gray-100">
+                    <div class="bg-white max-w-lg w-full rounded-2xl shadow-xl overflow-hidden">
+                        <div class="bg-blue-600 p-8 text-center text-white">
+                            <div class="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i data-lucide="award" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-1">Assessment Complete</h2>
+                            <p class="text-blue-100">Good job, ${state.student.name}!</p>
+                        </div>
+                        <div class="p-8">
+                            <div class="text-center mb-8">
+                                <span class="text-5xl font-bold text-gray-900">${res.percentage}%</span>
+                                <p class="text-gray-500 mt-2">Final Score: ${res.score} / ${res.total}</p>
+                            </div>
+
+                            <div class="space-y-3 mb-8">
+                                <div class="flex justify-between p-3 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Vocabulary</span>
+                                    <span class="font-bold text-gray-900">${res.breakdown.vocab} Correct</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Comprehension</span>
+                                    <span class="font-bold text-gray-900">${res.breakdown.comp} Correct</span>
+                                </div>
+                                <div class="flex justify-between p-3 bg-gray-50 rounded">
+                                    <span class="text-gray-600">Writing (Gap Fill)</span>
+                                    <span class="font-bold text-gray-900">${res.breakdown.writing} Correct</span>
+                                </div>
+                            </div>
+
+                            <button id="downloadBtn" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 flex items-center justify-center shadow-lg transition transform active:scale-95">
+                                <i data-lucide="download" class="mr-2 w-5 h-5"></i> Download Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            // Attach event listener safely
+            document.getElementById('downloadBtn').onclick = () => generateWordDoc(res);
+            lucide.createIcons();
+        }
+
+        // Define Main Render Router
+        function render() {
+            window.scrollTo(0, 0); 
+            switch (state.step) {
+                case 'login': renderLogin(); break;
+                case 'intro': renderIntro(); break;
+                case 'exam': renderExam(); break;
+                case 'result': renderResult(); break;
+            }
+        }
+
+        render(); // Initialize
+    </script>
+</body>
+</html>
